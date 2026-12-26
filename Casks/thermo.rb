@@ -1,6 +1,6 @@
 cask "thermo" do
-  version "1.5.75"
-  sha256 "f36050fd0216fa4b479243b74972b4709c4e8127f2d5243c825752ac4c2c0b65"
+  version "1.5.76"
+  sha256 "9db57dfe212d94a2fbc9bb502dcd2160ed4531b86dffe22d9dac9e9de058b1b0"
 
   url "https://app.leeguoo.com/thermo/Thermo-#{version}.dmg"
   name "Thermo"
