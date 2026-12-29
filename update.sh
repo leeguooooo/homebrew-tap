@@ -82,13 +82,11 @@ class Shikigami < Formula
   end
 
   def caveats
+    return if OS.mac? # the app goes through it
+
     <<~EOS
       Teach Claude Code, Codex and Pi to use it:
         shikigami skill install
-      It keeps itself up to date through Homebrew. To turn that off:
-        shikigami upgrade --auto off
-      Before you uninstall it, stop on-call:
-        shikigami lark oncall uninstall
     EOS
   end
 
@@ -131,6 +129,11 @@ cask "shikigami-app" do
     "~/Library/Preferences/com.leeguooooo.shikigami.app.plist",
     "~/Library/Saved Application State/com.leeguooooo.shikigami.app.savedState",
   ]
+
+  caveats <<~EOS
+    Open Shikigami and press Start.
+    打开「式神」，点「开始」。
+  EOS
 end
 EOF
   mv "$tmp/new" Casks/shikigami-app.rb

@@ -31,13 +31,11 @@ class Shikigami < Formula
   end
 
   def caveats
+    return if OS.mac? # the app goes through it
+
     <<~EOS
       Teach Claude Code, Codex and Pi to use it:
         shikigami skill install
-      It keeps itself up to date through Homebrew. To turn that off:
-        shikigami upgrade --auto off
-      Before you uninstall it, stop on-call:
-        shikigami lark oncall uninstall
     EOS
   end
 

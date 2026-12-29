@@ -22,4 +22,9 @@ cask "shikigami-app" do
     "~/Library/Preferences/com.leeguooooo.shikigami.app.plist",
     "~/Library/Saved Application State/com.leeguooooo.shikigami.app.savedState",
   ]
+
+  caveats <<~EOS
+    Open Shikigami and press Start.
+    打开「式神」，点「开始」。
+  EOS
 end
