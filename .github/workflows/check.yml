@@ -1,0 +1,37 @@
+# Installs the Shikigami formula for real on Linux: by hand, for a pull request, and after shikigami.yml wrote a new version.
+name: check
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [Formula/shikigami.rb, update.sh, .github/workflows/check.yml]
+  push:
+    branches: [main]
+    paths: [Formula/shikigami.rb]
+  workflow_call:
+    inputs:
+      ref: { type: string, required: true }
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: tap
+      - run: |
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          taps=$(/home/linuxbrew/.linuxbrew/bin/brew --repository)/Library/Taps/leeguooooo
+          mkdir -p "$taps" && cp -R tap "$taps/homebrew-tap"
+      - run: brew --version && brew install leeguooooo/tap/shikigami
+      - run: |
+          want=$(sed -n 's/^  version "\(.*\)"$/\1/p' tap/Formula/shikigami.rb)
+          for p in shikigami shiki; do test "$(command -v $p)" = "$(brew --prefix)/bin/$p"; test "$($p --version)" = "shikigami $want"; done
+          echo "shikigami $want"
+      - run: brew test leeguooooo/tap/shikigami
+      - run: brew uninstall --formula shikigami && ! command -v shikigami
