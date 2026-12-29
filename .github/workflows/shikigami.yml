@@ -10,12 +10,15 @@ concurrency: shikigami
 jobs:
   follow:
     runs-on: ubuntu-latest
+    outputs:
+      wrote: ${{ steps.write.outputs.wrote }}
     steps:
       - uses: actions/checkout@v4
       - run: sh update.sh
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: |
+      - id: write
+        run: |
           git add -A Formula Casks 2>/dev/null || true
           git diff --cached --quiet && exit 0
           for f in Formula/shikigami.rb Casks/shikigami-app.rb; do [ ! -f "$f" ] || ruby -c "$f"; done
@@ -23,3 +26,13 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Shikigami $(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/shikigami.rb), app $(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/shikigami-app.rb)"
           git push
+          git diff --quiet HEAD~1 -- Formula || echo "wrote=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  # What a workflow pushes starts no other one, so it is called here.
+  check:
+    needs: follow
+    if: needs.follow.outputs.wrote
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml
+    with:
+      ref: ${{ needs.follow.outputs.wrote }}
