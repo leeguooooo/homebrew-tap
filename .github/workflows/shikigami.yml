@@ -1,0 +1,25 @@
+# Follows the releases of leeguooooo/shikigami. It uses nothing but the token of this repository.
+name: shikigami
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: shikigami
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh update.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add -A Formula Casks 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          for f in Formula/shikigami.rb Casks/shikigami-app.rb; do [ ! -f "$f" ] || ruby -c "$f"; done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Shikigami $(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/shikigami.rb), app $(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/shikigami-app.rb)"
+          git push
