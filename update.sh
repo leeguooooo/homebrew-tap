@@ -41,7 +41,8 @@ take() {
 v=$(newest v 'shikigami-darwin-arm64.tar.gz shikigami-darwin-arm64.tar.gz.sha256 shikigami-darwin-x64.tar.gz shikigami-darwin-x64.tar.gz.sha256 shikigami-linux-arm64.tar.gz shikigami-linux-arm64.tar.gz.sha256 shikigami-linux-x64.tar.gz shikigami-linux-x64.tar.gz.sha256')
 if [ -z "$v" ] || older "$v" "$least"; then echo "shikigami ${v:-none}: waiting for $least"; exit 0; fi
 now=$(has Formula/shikigami.rb)
-if [ -z "$now" ] || older "$now" "$v"; then
+# Not only upwards: a release that was taken back is a draft, and the one before it counts again. Nobody who has it is moved back.
+if [ "$now" != "$v" ]; then
   for t in darwin-arm64 darwin-x64 linux-arm64 linux-x64; do
     s=$(take "v$v" "shikigami-$t.tar.gz" "shikigami-$t.tar.gz.sha256")
     eval "$(echo "$t" | tr - _)=$s"
@@ -102,7 +103,7 @@ fi
 
 a=$(newest app-v 'shikigami-@.dmg SHA256SUMS')
 now=$(has Casks/shikigami-app.rb)
-if [ -n "$a" ] && { [ -z "$now" ] || older "$now" "$a"; }; then
+if [ -n "$a" ] && [ "$now" != "$a" ]; then
   s=$(take "app-v$a" "shikigami-$a.dmg" SHA256SUMS)
   mkdir -p Casks
   cat > "$tmp/new" <<EOF
