@@ -1,6 +1,6 @@
 cask "shikigami-app" do
-  version "0.29.0"
-  sha256 "49beff55bd1a61131e5933d9112d358ce6e372a6adf591168a10322a46a319ab"
+  version "0.30.0"
+  sha256 "fa35ed02a5b5abc8464b981e408bcffd0db287067484044781e254be2701eb23"
 
   url "https://github.com/leeguooooo/shikigami/releases/download/app-v#{version}/shikigami-#{version}.dmg"
   name "Shikigami"
