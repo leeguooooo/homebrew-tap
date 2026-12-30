@@ -82,7 +82,14 @@ class Shikigami < Formula
   end
 
   def caveats
-    return if OS.mac? # the app goes through it
+    if OS.mac?
+      return if (HOMEBREW_PREFIX/"Caskroom/shikigami-app").exist?
+
+      return <<~EOS
+        The Mac app, if you did not name it too:
+          brew install --cask --adopt leeguooooo/tap/shikigami-app
+      EOS
+    end
 
     <<~EOS
       Teach Claude Code, Codex and Pi to use it:
