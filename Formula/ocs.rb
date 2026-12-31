@@ -1,27 +1,27 @@
 class Ocs < Formula
   desc "Lets Claude Code, Codex, Pi and Hermes sessions message and wake each other"
   homepage "https://github.com/leeguooooo/open-cross-session"
-  version "0.9.59"
+  version "0.9.60"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.59/ocs-darwin-arm64.tar.gz"
-      sha256 "282cf29ad3b4a181f2ae406e42b875580c06b09498cc5671c6215ab4c8dcc76a"
+      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.60/ocs-darwin-arm64.tar.gz"
+      sha256 "0cb4291c9a4cdef6fa581a5feeba25f68dd3ccc438a5fec8ad8b7c7938739d21"
     end
     on_intel do
-      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.59/ocs-darwin-x64.tar.gz"
-      sha256 "01aa16f65cb600c7e1dea8f4432b3dccb2061dbe6191fbd9157b2e7e796d8aef"
+      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.60/ocs-darwin-x64.tar.gz"
+      sha256 "eabadb1c23588e6c3e86038cba17b4011059d63ac9b106bf4acf58a1d1d45f16"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.59/ocs-linux-arm64.tar.gz"
-      sha256 "79c38e39f0069de44c14ea8862423fc2df2ca98105beadc3b3e9fc7779f5c5f3"
+      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.60/ocs-linux-arm64.tar.gz"
+      sha256 "7330244fddda0f9fd1e854ba3ef8ad5033cab0c2a722a17ae098272dfd52d7b1"
     end
     on_intel do
-      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.59/ocs-linux-x64.tar.gz"
-      sha256 "3153989f39f650a67bfc38efff48a96dc3a1ad5ee715309d92701a0c7336989d"
+      url "https://github.com/leeguooooo/open-cross-session/releases/download/v0.9.60/ocs-linux-x64.tar.gz"
+      sha256 "502d59f17ae5d7137108d9af7597a732c2d256975ff9d87d912d8916a44ec756"
     end
   end
 
