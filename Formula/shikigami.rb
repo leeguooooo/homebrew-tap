@@ -1,27 +1,27 @@
 class Shikigami < Formula
   desc "Answers your chats while you are away and wakes agent sessions on replies"
   homepage "https://github.com/leeguooooo/shikigami"
-  version "0.90.0"
+  version "0.91.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/shikigami/releases/download/v0.90.0/shikigami-darwin-arm64.tar.gz"
-      sha256 "151f2da3de57a3b621cf8bb574acc9de2aa3aaaf194a3242ea92803d742f3cee"
+      url "https://github.com/leeguooooo/shikigami/releases/download/v0.91.0/shikigami-darwin-arm64.tar.gz"
+      sha256 "c1af96fbabd2669eb7c312a92e80629fc3c4e4e8bc499c83dbf5a8966618e35e"
     end
     on_intel do
-      url "https://github.com/leeguooooo/shikigami/releases/download/v0.90.0/shikigami-darwin-x64.tar.gz"
-      sha256 "d1d237b359afbcd76c416d368bff3bd70b5a6ba9e3e7bdb4e1f4f9f21f3dc9f4"
+      url "https://github.com/leeguooooo/shikigami/releases/download/v0.91.0/shikigami-darwin-x64.tar.gz"
+      sha256 "2b6d4d5586d1a37d8e82fce48236cfda52ec2af560a7f94c3b353d93a19fd16a"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/leeguooooo/shikigami/releases/download/v0.90.0/shikigami-linux-arm64.tar.gz"
-      sha256 "ae0539797da49d4b6d4dd9d49cc15dd15932ce09c7d8605c50113dab33a0af46"
+      url "https://github.com/leeguooooo/shikigami/releases/download/v0.91.0/shikigami-linux-arm64.tar.gz"
+      sha256 "5e7846a7d8fc174ada34c3c99d7ad68380e8fd169ad675a58fc68c2326fa02a7"
     end
     on_intel do
-      url "https://github.com/leeguooooo/shikigami/releases/download/v0.90.0/shikigami-linux-x64.tar.gz"
-      sha256 "d69107ac0b1cf9ca56f6c46ee4b4cf367aa20ce387b5de6f4fd1bbb9ab8d9d31"
+      url "https://github.com/leeguooooo/shikigami/releases/download/v0.91.0/shikigami-linux-x64.tar.gz"
+      sha256 "b5140cdc5efc71a1b86a19e2c1b04a91dec93563733d9a147f245750856fdd90"
     end
   end
 
