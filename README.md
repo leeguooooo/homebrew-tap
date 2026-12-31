@@ -6,14 +6,41 @@ One place for all leeguooooo tools: `brew install leeguooooo/tap/<name>`
 | --- | --- | --- |
 | [`shikigami`](https://github.com/leeguooooo/shikigami) | Answers your chats while you are away | macOS, Linux |
 | [`keytomo`](https://keytomo.leeguoo.com) | Password manager you host on your own Cloudflare account (preview, noncommercial use) | macOS, Linux |
+| [`ocs`](https://github.com/leeguooooo/open-cross-session) | Lets Claude Code, Codex, Pi and Hermes sessions message and wake each other | macOS, Linux |
+| [`sflow`](https://github.com/leeguooooo/session-flow) | Runs multi-step work across several AI coding sessions | macOS, Linux |
+| [`chrome-use`](https://github.com/leeguooooo/chrome-use) | Drives your real, logged-in Chrome from any agent | macOS, Linux |
 | [`mail-use`](https://github.com/leeguooooo/mail-use) | Mail from the command line, for you and your agents | macOS, Linux |
+| [`chatgpt-use`](https://github.com/leeguooooo/chatgpt-use) | Your own ChatGPT for agents and scripts | macOS, Linux |
+| [`discord-use`](https://github.com/leeguooooo/discord-use) | Your Discord messages from the command line | macOS, Linux |
+| [`android-use`](https://github.com/leeguooooo/android-use) | Drives a real Android phone | macOS, Linux x64 |
+| [`switch-use`](https://github.com/leeguooooo/switch-use) | Controls a Nintendo Switch | macOS Apple silicon, Linux |
+| [`wrangler-accounts`](https://github.com/leeguooooo/wrangler-accounts) | Runs Wrangler against several Cloudflare accounts | macOS, Linux |
+| [`htmldock`](https://github.com/leeguooooo/htmldock) | Uploads HTML made by agents to a private reader for your team | macOS, Linux x64 |
 | [`cookie-use`](https://github.com/leeguooooo/cookie-use) | Keeps and applies logged-in website sessions | macOS |
-| [`bitwarden-use`](https://github.com/leeguooooo/bitwarden-use) | Bitwarden and Vaultwarden client with passkeys | macOS, Apple silicon |
-| [`thermo`](https://github.com/leeguooooo/thermo) (`--cask`) | Temperatures, fans and load of your Mac | macOS |
+| [`lark-use`](https://github.com/leeguooooo/lark-use) | Adds to lark-cli what the Lark and Feishu API leaves out | macOS |
+| [`reminders-use`](https://github.com/leeguooooo/reminders-use) | Apple Reminders from the command line | macOS 14 or later |
+| [`stop-slop-zh`](https://github.com/leeguooooo/stop-slop-zh) | Finds the marks of machine writing in Chinese text | macOS |
+| [`bitwarden-use`](https://github.com/leeguooooo/bitwarden-use) | Bitwarden and Vaultwarden client with passkeys | macOS Apple silicon |
+| [`message-use`](https://github.com/leeguooooo/message-use) | Reads iMessage and SMS, with verification codes | macOS Apple silicon |
+| [`paste-use`](https://github.com/leeguooooo/paste-use) | Searches Pastyx clipboard history | macOS Apple silicon |
+| [`claude-statusbar`](https://github.com/leeguooooo/claude-code-usage-bar) | Status line for Claude Code (`cs`) | macOS Apple silicon |
+
+Mac apps: `brew install --cask leeguooooo/tap/<name>`
+
+| Name | What it does | Needs |
+| --- | --- | --- |
+| [`shikigami-app`](https://github.com/leeguooooo/shikigami) | Shows and controls Shikigami | macOS 13, and `shikigami` |
+| [`thermo`](https://github.com/leeguooooo/thermo) | Temperatures, fans and load of your Mac | macOS |
+| [`pastyx`](https://github.com/leeguooooo/pastyx) | Clipboard history | macOS 14 |
+| [`choosebrowser`](https://github.com/leeguooooo/choosebrowser) | Opens each link in the browser and profile you choose | macOS 26 |
+| [`cookie-use-app`](https://github.com/leeguooooo/cookie-use) | Manages the sessions kept by cookie-use | macOS 26, Apple silicon |
+| [`profile-use-app`](https://github.com/leeguooooo/profile-use) | Keeps your personal details for filling in forms | macOS 26, Apple silicon |
+
+Tools from here do not update themselves. Use `brew upgrade`. The Mac apps may still do so.
 
 If you installed a tool with its own script before, remove that copy from `~/.local/bin` or it may run instead.
 
-To add a tool: put a template in `products/` and run `sh products.sh`. It needs a GitHub release whose files each have a `.sha256`, and its own updater must leave Homebrew's files alone. A workflow then follows its releases twice an hour and installs it for real on both systems.
+To add a tool: put a template in `products/` (an app: `products/casks/`) and run `sh products.sh`. It needs a GitHub release whose files each have a `.sha256`, and its own updater must leave Homebrew's files alone; the templates here show a small launcher for that. A workflow then follows its releases twice an hour and installs it for real on both systems.
 
 ## Shikigami
 
