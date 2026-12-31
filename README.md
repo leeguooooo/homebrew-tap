@@ -1,5 +1,20 @@
 # Homebrew packages
 
+One place for all leeguooooo tools: `brew install leeguooooo/tap/<name>`
+
+| Name | What it does | Systems |
+| --- | --- | --- |
+| [`shikigami`](https://github.com/leeguooooo/shikigami) | Answers your chats while you are away | macOS, Linux |
+| [`keytomo`](https://keytomo.leeguoo.com) | Password manager you host on your own Cloudflare account (preview, noncommercial use) | macOS, Linux |
+| [`mail-use`](https://github.com/leeguooooo/mail-use) | Mail from the command line, for you and your agents | macOS, Linux |
+| [`cookie-use`](https://github.com/leeguooooo/cookie-use) | Keeps and applies logged-in website sessions | macOS |
+| [`bitwarden-use`](https://github.com/leeguooooo/bitwarden-use) | Bitwarden and Vaultwarden client with passkeys | macOS, Apple silicon |
+| [`thermo`](https://github.com/leeguooooo/thermo) (`--cask`) | Temperatures, fans and load of your Mac | macOS |
+
+If you installed a tool with its own script before, remove that copy from `~/.local/bin` or it may run instead.
+
+To add a tool: put a template in `products/` and run `sh products.sh`. It needs a GitHub release whose files each have a `.sha256`, and its own updater must leave Homebrew's files alone. A workflow then follows its releases twice an hour and installs it for real on both systems.
+
 ## Shikigami
 
 [Shikigami](https://github.com/leeguooooo/shikigami) answers your chats while you are away and wakes agent sessions on replies.
