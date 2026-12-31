@@ -1,11 +1,11 @@
 class BitwardenUse < Formula
   desc "Bitwarden and Vaultwarden command-line client with passkey support"
   homepage "https://github.com/leeguooooo/bitwarden-use"
-  version "0.12.9"
+  version "0.13.0"
   license "MIT"
 
-  url "https://github.com/leeguooooo/bitwarden-use/releases/download/v0.12.9/bitwarden-use-aarch64-apple-darwin.tar.gz"
-  sha256 "97ccc719b3c260112b20d88bdbf4b6c331974fc9f4a38e0da6df14aff1bf67af"
+  url "https://github.com/leeguooooo/bitwarden-use/releases/download/v0.13.0/bitwarden-use-aarch64-apple-darwin.tar.gz"
+  sha256 "7a31f9bab045aea264cde094cbd8405dadfec9b207cc1cfcbaeeb939e57be571"
 
   depends_on arch: :arm64
   depends_on :macos
