@@ -1,6 +1,6 @@
 cask "choosebrowser" do
-  version "0.2.7"
-  sha256 "12fa943be9f6e2d2db3200f270c228e9fd67f594a284b84bdb0fea84b3c6e341"
+  version "0.2.8"
+  sha256 "932ec54032790a4d08f831257171b7f08c125c819bfe4e5615f46266c0959f31"
 
   url "https://github.com/leeguooooo/choosebrowser/releases/download/v#{version}/ChooseBrowser.dmg"
   name "ChooseBrowser"
