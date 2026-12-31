@@ -41,11 +41,15 @@ take() {
 v=$(newest v 'shikigami-darwin-arm64.tar.gz shikigami-darwin-arm64.tar.gz.sha256 shikigami-darwin-x64.tar.gz shikigami-darwin-x64.tar.gz.sha256 shikigami-linux-arm64.tar.gz shikigami-linux-arm64.tar.gz.sha256 shikigami-linux-x64.tar.gz shikigami-linux-x64.tar.gz.sha256')
 if [ -z "$v" ] || older "$v" "$least"; then echo "shikigami ${v:-none}: waiting for $least"; exit 0; fi
 now=$(has Formula/shikigami.rb)
+# Those for the Mac signed with the app's certificate come some minutes after the release, by hand (app/sign-cli.sh there).
+# macOS keeps what the user allowed them over updates. Until they are there, and where they never come, it is the usual ones.
+signed=
+if [ "$(newest v 'shikigami-darwin-arm64-signed.tar.gz shikigami-darwin-arm64-signed.tar.gz.sha256 shikigami-darwin-x64-signed.tar.gz shikigami-darwin-x64-signed.tar.gz.sha256')" = "$v" ]; then signed=-signed; fi
 # Not only upwards: a release that was taken back is a draft, and the one before it counts again. Nobody who has it is moved back.
-if [ "$now" != "$v" ]; then
-  for t in darwin-arm64 darwin-x64 linux-arm64 linux-x64; do
+if [ "$now" != "$v" ] || { [ -n "$signed" ] && ! grep -q -e -signed.tar.gz Formula/shikigami.rb; }; then
+  for t in "darwin-arm64$signed" "darwin-x64$signed" linux-arm64 linux-x64; do
     s=$(take "v$v" "shikigami-$t.tar.gz" "shikigami-$t.tar.gz.sha256")
-    eval "$(echo "$t" | tr - _)=$s"
+    eval "$(echo "${t%-signed}" | tr - _)=$s"
   done
   mkdir -p Formula
   cat > "$tmp/new" <<EOF
@@ -57,11 +61,11 @@ class Shikigami < Formula
 
   on_macos do
     on_arm do
-      url "$base/v$v/shikigami-darwin-arm64.tar.gz"
+      url "$base/v$v/shikigami-darwin-arm64$signed.tar.gz"
       sha256 "$darwin_arm64"
     end
     on_intel do
-      url "$base/v$v/shikigami-darwin-x64.tar.gz"
+      url "$base/v$v/shikigami-darwin-x64$signed.tar.gz"
       sha256 "$darwin_x64"
     end
   end

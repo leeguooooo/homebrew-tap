@@ -6,12 +6,12 @@ class Shikigami < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/shikigami/releases/download/v0.95.0/shikigami-darwin-arm64.tar.gz"
-      sha256 "98e5221e70767ffc7999bc3ffe6393c787deb8171d5c3c0464ac330218d9e323"
+      url "https://github.com/leeguooooo/shikigami/releases/download/v0.95.0/shikigami-darwin-arm64-signed.tar.gz"
+      sha256 "bed7abc1ef58ae57b67bc84be7bf3284a98bfa96a9503e35bbda46dd21ffa323"
     end
     on_intel do
-      url "https://github.com/leeguooooo/shikigami/releases/download/v0.95.0/shikigami-darwin-x64.tar.gz"
-      sha256 "183604d4f7ad32950d6e542237b0a7e5873a4e05f7ed159de40a7df40171a68f"
+      url "https://github.com/leeguooooo/shikigami/releases/download/v0.95.0/shikigami-darwin-x64-signed.tar.gz"
+      sha256 "5818569d1007da08c82417978e040c2334cf0eaa22fde3abb8d424ce632e2e57"
     end
   end
   on_linux do
