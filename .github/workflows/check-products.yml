@@ -1,12 +1,13 @@
-# Installs, tests and removes every formula that has a template in products/, on a Mac and on Linux.
+# Installs, tests and removes what has a template in products/, on a Mac and on Linux: all of it, or only `names`.
 name: check products
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["products/**", "Formula/**", products.sh, .github/workflows/check-products.yml]
+    paths: ["products/**", products.sh, .github/workflows/check-products.yml]
   workflow_call:
     inputs:
       ref: { type: string, required: true }
+      names: { type: string, required: true }
 permissions:
   contents: read
 jobs:
@@ -14,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-24.04]
+        os: [macos-26, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
@@ -25,16 +26,29 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           path: tap
-      - run: |
+      - env:
+          NAMES: ${{ inputs.names }}
+        run: |
           [ ! -d /home/linuxbrew/.linuxbrew/bin ] || PATH=/home/linuxbrew/.linuxbrew/bin:$PATH
           taps=$(brew --repository)/Library/Taps/leeguooooo
           mkdir -p "$taps" && cp -R tap "$taps/homebrew-tap"
           failed=
           for t in tap/products/*.rb; do
             name=$(basename "$t" .rb)
-            if [ "$(uname)" = Linux ] && grep -q 'depends_on :macos' "$t"; then echo "$name: Mac only"; continue; fi
+            case " ${NAMES:-$name} " in *" $name "*) ;; *) continue ;; esac
+            if [ "$(uname)" = Linux ] && grep -q 'depends_on :macos\|depends_on macos:' "$t"; then echo "$name: Mac only"; continue; fi
             echo "::group::$name"
             brew install "leeguooooo/tap/$name" && brew test "leeguooooo/tap/$name" && brew uninstall --formula "$name" || failed="$failed $name"
             echo "::endgroup::"
           done
+          if [ "$(uname)" = Darwin ]; then
+            for t in tap/products/casks/*.rb; do
+              name=$(basename "$t" .rb)
+              case " ${NAMES:-$name} " in *" $name "*) ;; *) continue ;; esac
+              echo "::group::$name"
+              app=/Applications/$(sed -n 's/^  app "\(.*\)"$/\1/p' "$t")
+              brew install --cask "leeguooooo/tap/$name" && codesign --verify --deep --strict "$app" && spctl -a "$app" && brew uninstall --cask "$name" && [ ! -e "$app" ] || failed="$failed $name"
+              echo "::endgroup::"
+            done
+          fi
           [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }

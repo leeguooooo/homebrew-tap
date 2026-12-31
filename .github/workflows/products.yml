@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       wrote: ${{ steps.write.outputs.wrote }}
+      names: ${{ steps.write.outputs.names }}
     steps:
       - uses: actions/checkout@v4
       - id: update
@@ -22,7 +23,7 @@ jobs:
       - id: write
         if: success() || steps.update.outcome == 'failure'
         run: |
-          git add Formula
+          git add Formula Casks
           git diff --cached --quiet && exit 0
           names=$(git diff --cached --name-only | xargs -n1 basename -s .rb | paste -sd ' ' -)
           for f in $(git diff --cached --name-only); do ruby -c "$f"; done
@@ -31,6 +32,7 @@ jobs:
           git commit -m "Update $names"
           git pull --rebase && git push
           echo "wrote=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
   # What a workflow pushes starts no other one, so it is called here.
   check:
     needs: follow
@@ -40,3 +42,4 @@ jobs:
     uses: ./.github/workflows/check-products.yml
     with:
       ref: ${{ needs.follow.outputs.wrote }}
+      names: ${{ needs.follow.outputs.names }}
