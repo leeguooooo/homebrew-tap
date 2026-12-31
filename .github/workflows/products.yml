@@ -1,0 +1,42 @@
+# Follows the releases of everything in products/. It uses nothing but the token of this repository.
+name: products
+on:
+  schedule:
+    - cron: "12,42 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: products
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    outputs:
+      wrote: ${{ steps.write.outputs.wrote }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: update
+        run: sh products.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # Also after a failure: the products that did work are written.
+      - id: write
+        if: success() || steps.update.outcome == 'failure'
+        run: |
+          git add Formula
+          git diff --cached --quiet && exit 0
+          names=$(git diff --cached --name-only | xargs -n1 basename -s .rb | paste -sd ' ' -)
+          for f in $(git diff --cached --name-only); do ruby -c "$f"; done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update $names"
+          git pull --rebase && git push
+          echo "wrote=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  # What a workflow pushes starts no other one, so it is called here.
+  check:
+    needs: follow
+    if: always() && needs.follow.outputs.wrote
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check-products.yml
+    with:
+      ref: ${{ needs.follow.outputs.wrote }}
