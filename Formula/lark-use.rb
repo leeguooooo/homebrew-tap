@@ -1,18 +1,18 @@
 class LarkUse < Formula
   desc "Extends lark-cli with what the Lark and Feishu API leaves out"
   homepage "https://github.com/leeguooooo/lark-use"
-  version "0.6.0"
+  version "0.6.1"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/lark-use/releases/download/v0.6.0/lark-use-darwin-arm64.tar.gz"
-      sha256 "52ffe490b04f139fadd35dbca9277cd50a1a82134eb54b05b1ac64cdc322fe3e"
+      url "https://github.com/leeguooooo/lark-use/releases/download/v0.6.1/lark-use-darwin-arm64.tar.gz"
+      sha256 "27f1947685f7be92769cc50c2c7ceaa9a70689cac7f52aadaf91776b0092a149"
     end
     on_intel do
-      url "https://github.com/leeguooooo/lark-use/releases/download/v0.6.0/lark-use-darwin-x64.tar.gz"
-      sha256 "698ec1897829d6f073f989cb18bd69dd9a72d6850e7268bf3d7d23c4773723f2"
+      url "https://github.com/leeguooooo/lark-use/releases/download/v0.6.1/lark-use-darwin-x64.tar.gz"
+      sha256 "066f12fd19cdce2fa27e716f78013e48a7a662f2c7686c78031a7683f8f39555"
     end
   end
 
