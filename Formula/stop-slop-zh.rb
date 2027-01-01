@@ -1,19 +1,19 @@
 class StopSlopZh < Formula
   desc "Finds the marks of machine writing in Chinese text"
   homepage "https://github.com/leeguooooo/stop-slop-zh"
-  version "1.29.2"
+  version "1.29.3"
   license "MIT"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/stop-slop-zh/releases/download/v1.29.2/stop-slop-aarch64-apple-darwin.tar.gz"
-      sha256 "d98e654ccf831b8018cb4f348b3c4817093e4e5177c9e90f086655c850504cf4"
+      url "https://github.com/leeguooooo/stop-slop-zh/releases/download/v1.29.3/stop-slop-aarch64-apple-darwin.tar.gz"
+      sha256 "c7478812fc89a6871ac3c4c3385f57d69338e325b399384976cbf6a7cb49f0a0"
     end
     on_intel do
-      url "https://github.com/leeguooooo/stop-slop-zh/releases/download/v1.29.2/stop-slop-x86_64-apple-darwin.tar.gz"
-      sha256 "7394733bebe6a8da619a1b60f564ddea161f6933ebb4e1a52f98fc084c00f235"
+      url "https://github.com/leeguooooo/stop-slop-zh/releases/download/v1.29.3/stop-slop-x86_64-apple-darwin.tar.gz"
+      sha256 "23369f61674561fcda92084a150e7cab91ceeca3b2642e07a7a78303f353e319"
     end
   end
 
