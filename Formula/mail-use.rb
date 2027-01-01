@@ -1,27 +1,27 @@
 class MailUse < Formula
   desc "Reads, searches and sends mail from Gmail, QQ, 163 and any IMAP account"
   homepage "https://github.com/leeguooooo/mail-use"
-  version "4.3.0"
+  version "4.4.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/mail-use/releases/download/v4.3.0/mail-use-darwin-arm64.tar.gz"
-      sha256 "9dc16e5ec373e39dbe145bb549fe673a64048648aadde956e956d7a67724331e"
+      url "https://github.com/leeguooooo/mail-use/releases/download/v4.4.0/mail-use-darwin-arm64.tar.gz"
+      sha256 "284d282393b6c268e5c787a0fde2035e215a1e97113f3775c91eb69e9c9b8b8a"
     end
     on_intel do
-      url "https://github.com/leeguooooo/mail-use/releases/download/v4.3.0/mail-use-darwin-x64.tar.gz"
-      sha256 "850643663b65e66aecae775d0ef758ef4f005cd6d8e6da0a24c8987f90af7181"
+      url "https://github.com/leeguooooo/mail-use/releases/download/v4.4.0/mail-use-darwin-x64.tar.gz"
+      sha256 "854312e7ac7635473b075ab98ca95637853634d3813aefe179bb7254519ab517"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/leeguooooo/mail-use/releases/download/v4.3.0/mail-use-linux-arm64-gnu.tar.gz"
-      sha256 "003679bf7e37784a69706adfda995112f8d750f6971fee64dfc6dc1d1a11c16a"
+      url "https://github.com/leeguooooo/mail-use/releases/download/v4.4.0/mail-use-linux-arm64-gnu.tar.gz"
+      sha256 "23787a085cf73210b74f0f8c725818866a30048d75572a5c73743898462ac49b"
     end
     on_intel do
-      url "https://github.com/leeguooooo/mail-use/releases/download/v4.3.0/mail-use-linux-x64-gnu.tar.gz"
-      sha256 "151df6ea40c9dce9c7ab5cbe3b5aa7bd6d25efb60843a568343743ae8c79818d"
+      url "https://github.com/leeguooooo/mail-use/releases/download/v4.4.0/mail-use-linux-x64-gnu.tar.gz"
+      sha256 "29fc2da9661e8b17af1a2df9699f8f0b4ddde5eec7ad7469689afd3a593a5fac"
     end
   end
 

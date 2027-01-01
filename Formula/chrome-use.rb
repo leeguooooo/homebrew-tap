@@ -1,27 +1,27 @@
 class ChromeUse < Formula
   desc "Drives your real, logged-in Chrome from any AI agent"
   homepage "https://github.com/leeguooooo/chrome-use"
-  version "1.7.14"
+  version "1.7.15"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.14/chrome-use-darwin-arm64.tar.gz"
-      sha256 "e3062accb6b1673713bfc2a13286229eeecf4f9078f5a0a0ec9d1a9f5cdc962e"
+      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.15/chrome-use-darwin-arm64.tar.gz"
+      sha256 "1d4908dab0ed146ae514ff8fce6f0000a346d7988f35cbe4fdaab121777bb14c"
     end
     on_intel do
-      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.14/chrome-use-darwin-x64.tar.gz"
-      sha256 "5a95712357056297f884bdeba291709bc9b33835ce19ca9732850515e7d3a605"
+      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.15/chrome-use-darwin-x64.tar.gz"
+      sha256 "7ee4f62d1b55657d29685914392cffba03fb3002c06dbf5303595614bed76c7a"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.14/chrome-use-linux-arm64.tar.gz"
-      sha256 "b2e9f7e1ba70db4188e4c6b303ffbae130c1a65654eb04655c093f8ff3404732"
+      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.15/chrome-use-linux-arm64.tar.gz"
+      sha256 "6fabc2af6031a3800d28782ff12c9976fdeb5babd45efbc04998d58f0b638d5b"
     end
     on_intel do
-      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.14/chrome-use-linux-x64.tar.gz"
-      sha256 "c2890bf28473ef1d3b5ef845ba0e879339be12199cff3496b5434ca060a1af61"
+      url "https://github.com/leeguooooo/chrome-use/releases/download/v1.7.15/chrome-use-linux-x64.tar.gz"
+      sha256 "9648b134bbe7a2d32c47b0c290d1e0ca2de9323564bd896a27be94a1b2ec1c0f"
     end
   end
 
